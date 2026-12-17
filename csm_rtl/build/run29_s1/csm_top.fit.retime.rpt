@@ -1,0 +1,166 @@
+Fitter Retime Stage Report for csm_top
+Thu Dec 10 17:39:23 2026
+Quartus Prime Version 26.1.1 Build 130 08/06/2026 SC Pro Edition
+
+
+---------------------
+; Table of Contents ;
+---------------------
+  1. Legal Notice
+  2. Hyper-Retimer Settings
+  3. Reset Sequence Requirement
+  4. Retiming Limit Summary
+  5. Critical Chain Summary for Clock Domain clk
+  6. Retime Messages
+
+
+
+----------------
+; Legal Notice ;
+----------------
+Copyright (C) 2026  Altera Corporation. All rights reserved.
+Your use of Altera Corporation's design tools, logic functions 
+and other software and tools, and any partner logic 
+functions, and any output files from any of the foregoing 
+(including device programming or simulation files), and any 
+associated documentation or information are expressly subject 
+to the terms and conditions of the Altera Program License 
+Subscription Agreement, the Altera Quartus Prime License Agreement,
+the Altera IP License Agreement, or other applicable license
+agreement, including, without limitation, that your use is for
+the sole purpose of programming logic devices manufactured by
+Altera and sold by Altera or its authorized distributors.  Please
+refer to the Altera Software License Subscription Agreements 
+on the Quartus Prime software download page.
+
+
+
++--------------------------------------------------+
+; Hyper-Retimer Settings                           ;
++------------------------+---------+---------------+
+; Option                 ; Setting ; Default Value ;
++------------------------+---------+---------------+
+; Enable Auto-Pipelining ; On      ; On            ;
++------------------------+---------+---------------+
+
+
++------------------------------------------+
+; Reset Sequence Requirement               ;
++------------+-----------------------------+
+; Clock Name ; Number of additional cycles ;
++------------+-----------------------------+
+; clk        ; 7                           ;
++------------+-----------------------------+
+Note: Due to retiming optimizations, a clock domain may require a longer reset sequence to ensure correct functionality.  The table above indicates the minimum number of additional reset sequence cycles needed for each clock domain.
+
+
++-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Retiming Limit Summary                                                                                                                                                        ;
++------------------+------------------------+-----------------------------------------------------------------------------------------------------------------------------------+
+; Clock Transfer   ; Limiting Reason        ; Recommendation                                                                                                                    ;
++------------------+------------------------+-----------------------------------------------------------------------------------------------------------------------------------+
+; Clock Domain clk ; Insufficient Registers ; See the Fast Forward Timing Closure Recommendations report for step-by-step suggestions for RTL changes and estimated performance ;
++------------------+------------------------+-----------------------------------------------------------------------------------------------------------------------------------+
+
+
+Critical Chain Summary for Clock Domain clk
+===============================================================================
++---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Recommendations for Critical Chain                                                                                                                                                                      ;
++---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Recommendation                                                                                                                                                                                          ;
++---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; The critical chain is limited by: Insufficient Registers                                                                                                                                                ;
+;                                                                                                                                                                                                         ;
+; Reduce the delay of 'Long Paths' in the chain                                                                                                                                                           ;
+;   or insert more pipeline stages for 'Long Paths' in the chain                                                                                                                                          ;
+;   or remove retiming restrictions                                                                                                                                                                       ;
+;    Refer to <i>Insufficient Registers</i> in the <a href='https://docs.altera.com/r/docs/683353/current/'>Altera Hyperflex Architecture High-Performance Design Handbook</a> for more information.      ;
+;                                                                                                                                                                                                         ;
+; Retiming Restriction: Power-Up Restriction                                                                                                                                                              ;
+;  Remove power-up initial conditions from the register                                                                                                                                                   ;
+;   Unable to retime registers forward while preserving register power-up state:                                                                                                                          ;
+;    u_sr|u_table|mem_rtl_0|auto_generated|altera_syncram_impl1|decode3|rtl~5_ERTM                                                                                                                        ;
+;   Unable to retime registers backward while preserving register power-up state:                                                                                                                         ;
+;    u_sr|st.A_ANG                                                                                                                                                                                        ;
+;    u_sr|st.A_ANG~DUPLICATE                                                                                                                                                                              ;
+;    Refer to <i>Initial Power-Up Conditions</i> in the <a href='https://docs.altera.com/r/docs/683353/current/'>Altera Hyperflex Architecture High-Performance Design Handbook</a> for more information. ;
++---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+
++-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Critical Chain Details                                                                                                                                                                  ;
++----------------------+-------------------------+-------------+--------------------------------------------------------------------------------------------------------------------------+
+; Path Info            ; Register                ; Register ID ; Element                                                                                                                  ;
++----------------------+-------------------------+-------------+--------------------------------------------------------------------------------------------------------------------------+
+; Power-up Restriction ; ALM Register            ; #1          ; u_sr|u_table|mem_rtl_0|auto_generated|altera_syncram_impl1|decode3|rtl~5_ERTM                                            ;
+; Long Path (Critical) ;                         ;             ; u_sr|u_table|mem_rtl_0|auto_generated|altera_syncram_impl1|decode3|rtl~5_ERTM|q                                          ;
+; Long Path (Critical) ;                         ;             ; u_sr|u_table|mem_rtl_0|auto_generated|altera_syncram_impl1|decode3|rtl~5_ERTM~_LAB_RE_X60_Y93_N0_I93                     ;
+; Long Path (Critical) ;                         ;             ; u_sr|u_table|mem_rtl_0|auto_generated|altera_syncram_impl1|decode3|rtl~5_ERTM~_C1_X60_Y93_N0_I4                          ;
+; Long Path (Critical) ;                         ;             ; u_sr|u_table|mem_rtl_0|auto_generated|altera_syncram_impl1|decode3|rtl~5_ERTM~_LOCAL_INTERCONNECT_X60_Y94_N0_I13         ;
+; Long Path (Critical) ; Bypassed Hyper-Register ;             ; u_sr|u_table|mem_rtl_0|auto_generated|altera_syncram_impl1|decode3|rtl~5_ERTM~_BLOCK_INPUT_MUX_PASSTHROUGH_X60_Y94_N0_I4 ;
+; Long Path (Critical) ;                         ;             ; u_sr|u_table|mem_rtl_0|auto_generated|altera_syncram_impl1|decode3|rtl~5_ERTM~_LAB_RE_X60_Y94_N0_I3                      ;
+; Long Path (Critical) ;                         ;             ; u_sr|i7544~3xsyn_12|dataa                                                                                                ;
+; Long Path (Critical) ;                         ;             ; u_sr|i7544~3xsyn_12|combout                                                                                              ;
+; Long Path (Critical) ;                         ;             ; u_sr|i7544~3xsyn_12~cw_ml_mlab/lab_lut6outt[0]                                                                           ;
+; Long Path (Critical) ;                         ;             ; u_sr|i7544~3xsyn_12~_LAB_RE_X60_Y94_N0_I134                                                                              ;
+; Long Path (Critical) ;                         ;             ; u_sr|i7544~3xsyn_12~_C1_X60_Y93_N0_I1                                                                                    ;
+; Long Path (Critical) ;                         ;             ; u_sr|i7544~3xsyn_12~_C1_X60_Y92_N0_I1                                                                                    ;
+; Long Path (Critical) ;                         ;             ; u_sr|i7544~3xsyn_12~_R0_X60_Y92_N0_I2                                                                                    ;
+; Long Path (Critical) ;                         ;             ; u_sr|i7544~3xsyn_12~_R0_X60_Y92_N0_I55                                                                                   ;
+; Long Path (Critical) ;                         ;             ; u_sr|i7544~3xsyn_12~_R1_X61_Y92_N0_I20                                                                                   ;
+; Long Path (Critical) ;                         ;             ; u_sr|i7544~3xsyn_12~_R0_X61_Y92_N0_I34                                                                                   ;
+; Long Path (Critical) ;                         ;             ; u_sr|i7544~3xsyn_12~_R0_X61_Y92_N0_I15                                                                                   ;
+; Long Path (Critical) ;                         ;             ; u_sr|i7544~3xsyn_12~_LOCAL_INTERCONNECT_X61_Y92_N0_I50                                                                   ;
+; Long Path (Critical) ; Bypassed Hyper-Register ;             ; u_sr|i7544~3xsyn_12~_BLOCK_INPUT_MUX_PASSTHROUGH_X61_Y92_N0_I48                                                          ;
+; Long Path (Critical) ;                         ;             ; u_sr|i7544~3xsyn_12~_LAB_RE_X61_Y92_N0_I50                                                                               ;
+; Long Path (Critical) ;                         ;             ; u_sr|i7536~6xsyn|datac                                                                                                   ;
+; Long Path (Critical) ;                         ;             ; u_sr|i7536~6xsyn|combout                                                                                                 ;
+; Long Path (Critical) ;                         ;             ; u_sr|i7536~6xsyn~_LAB_RE_X61_Y92_N0_I113                                                                                 ;
+; Long Path (Critical) ;                         ;             ; u_sr|i7536~6xsyn~_R0_X61_Y92_N0_I42                                                                                      ;
+; Long Path (Critical) ;                         ;             ; u_sr|i7536~6xsyn~_LOCAL_INTERCONNECT_X61_Y92_N0_I72                                                                      ;
+; Long Path (Critical) ; Bypassed Hyper-Register ;             ; u_sr|i7536~6xsyn~_BLOCK_INPUT_MUX_PASSTHROUGH_X61_Y92_N0_I75                                                             ;
+; Long Path (Critical) ;                         ;             ; u_sr|i7536~6xsyn~_LAB_RE_X61_Y92_N0_I79                                                                                  ;
+; Long Path (Critical) ;                         ;             ; u_sr|i7536~6xsyn_20|dataf                                                                                                ;
+; Long Path (Critical) ;                         ;             ; u_sr|i7536~6xsyn_20|combout                                                                                              ;
+; Long Path (Critical) ;                         ;             ; u_sr|i7536~6xsyn_20~cw_ml_mlab/laboutb[16]                                                                               ;
+; Long Path (Critical) ;                         ;             ; u_sr|i7536~6xsyn_20~_LAB_RE_X61_Y92_N0_I125                                                                              ;
+; Long Path (Critical) ;                         ;             ; u_sr|i7536~6xsyn_20~_C1_X61_Y92_N0_I36                                                                                   ;
+; Long Path (Critical) ;                         ;             ; u_sr|i7536~6xsyn_20~_R0_X61_Y93_N0_I63                                                                                   ;
+; Long Path (Critical) ;                         ;             ; u_sr|i7536~6xsyn_20~_R0_X61_Y93_N0_I12                                                                                   ;
+; Long Path (Critical) ;                         ;             ; u_sr|i7536~6xsyn_20~_LOCAL_INTERCONNECT_X61_Y93_N0_I41                                                                   ;
+; Long Path (Critical) ; Bypassed Hyper-Register ;             ; u_sr|i7536~6xsyn_20~_BLOCK_INPUT_MUX_PASSTHROUGH_X61_Y93_N0_I41                                                          ;
+; Long Path (Critical) ;                         ;             ; u_sr|i7536~6xsyn_20~_LAB_RE_X61_Y93_N0_I45                                                                               ;
+; Long Path (Critical) ;                         ;             ; u_sr|i7536~2|datac                                                                                                       ;
+; Long Path (Critical) ;                         ;             ; u_sr|i7536~2|combout                                                                                                     ;
+; Long Path (Critical) ;                         ;             ; u_sr|i7536~2~_LAB_RE_X61_Y93_N0_I111                                                                                     ;
+; Long Path (Critical) ;                         ;             ; u_sr|i7536~2~_R0_X61_Y93_N0_I40                                                                                          ;
+; Long Path (Critical) ;                         ;             ; u_sr|i7536~2~_R0_X61_Y93_N0_I4                                                                                           ;
+; Long Path (Critical) ;                         ;             ; u_sr|i7536~2~_LOCAL_INTERCONNECT_X61_Y93_N0_I25                                                                          ;
+; Long Path (Critical) ; Bypassed Hyper-Register ;             ; u_sr|i7536~2~_BLOCK_INPUT_MUX_PASSTHROUGH_X61_Y93_N0_I34                                                                 ;
+; Long Path (Critical) ;                         ;             ; u_sr|i7536~2~_LAB_RE_X61_Y93_N0_I32                                                                                      ;
+; Long Path (Critical) ;                         ;             ; u_sr|i7541~0xsyn|datae                                                                                                   ;
+; Long Path (Critical) ;                         ;             ; u_sr|i7541~0xsyn|combout                                                                                                 ;
+; Long Path (Critical) ;                         ;             ; u_sr|st.A_ANG|d                                                                                                          ;
+; Power-up Restriction ; ALM Register            ; #2          ; u_sr|st.A_ANG                                                                                                            ;
++----------------------+-------------------------+-------------+--------------------------------------------------------------------------------------------------------------------------+
+
+
+
++-----------------+
+; Retime Messages ;
++-----------------+
+Info (20030): Parallel compilation is enabled and will use 4 of the 4 processors detected
+Info: *******************************************************************
+Info: Running Quartus Prime Fitter
+    Info: Version 26.1.1 Build 130 08/06/2026 SC Pro Edition
+    Info: Processing started: Thu Dec 10 17:25:14 2026
+    Info: System process ID: 13551
+Info: Command: quartus_fit --read_settings_files=on --write_settings_files=off csm_top -c csm_top --dni
+Info: qfit2_default_script.tcl version: #1
+Info: Project  = csm_top
+Info: Revision = csm_top
+Info (17966): Starting Hyper-Retimer operations.
+Info (17968): Completed Hyper-Retimer operations.
+Info (18821): Fitter Hyper-Retimer operations ending: elapsed time is 00:00:36
+
+

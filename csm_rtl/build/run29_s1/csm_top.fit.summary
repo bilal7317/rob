@@ -1,0 +1,20 @@
+Fitter Status : Successful - Thu Dec 10 17:42:20 2026
+Quartus Prime Version : 26.1.1 Build 130 08/06/2026 SC Pro Edition
+Revision Name : csm_top
+Top-level Entity Name : csm_top
+Family : Agilex 5
+Device : A5ED065BB32AE6S
+Timing Models : Final
+Power Models : Final
+Device Status : Final
+Logic utilization (in ALMs) : 22,878 / 222,400 ( 10 % )
+Total dedicated logic registers : 56791
+Total pins : 1 / 628 ( < 1 % )
+Total block memory bits : 22,795,248 / 32,993,280 ( 69 % )
+Total RAM Blocks : 1,277 / 1,611 ( 79 % )
+Total DSP Blocks : 67 / 1,692 ( 4 % )
+Total GTS Transceiver Channels : 0 / 24 ( 0 % )
+Total HSSI Ethernet Channels : 0 / 6 ( 0 % )
+Total HSSI PCIEs : 0 / 6 ( 0 % )
+Total HSSI HPS : 0 / 1 ( 0 % )
+Total PLLs : 0 / 15 ( 0 % )

@@ -1,0 +1,20 @@
+------------------------------------------------------------
+Timing Analyzer Summary
+------------------------------------------------------------
+
+Type  : Setup 'clk'
+Slack : -0.165
+TNS   : -19.320
+Corner: Slow fix6 0C Model
+
+Type  : Hold 'clk'
+Slack : 0.003
+TNS   : 0.000
+Corner: Fast fix6 0C Model
+
+Type  : Minimum Pulse Width 'clk'
+Slack : 0.477
+TNS   : 0.000
+Corner: Slow fix6 0C Model
+
+------------------------------------------------------------

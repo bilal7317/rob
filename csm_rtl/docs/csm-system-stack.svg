@@ -1,0 +1,128 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1220" height="980" viewBox="0 0 1220 980" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+<defs>
+<marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#37474f"/></marker>
+<marker id="arrB" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#1a73e8"/></marker>
+<marker id="arrG" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#188038"/></marker>
+<marker id="arrO" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#ef6c00"/></marker>
+<marker id="arrP" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#5e35b1"/></marker>
+</defs>
+<rect x="0" y="0" width="1220" height="980" fill="#ffffff"/>
+<text x="40" y="46" font-size="24" font-weight="bold" fill="#0b1f3a" text-anchor="start">CSM IP — System Stack</text>
+<text x="40" y="68" font-size="13" font-weight="normal" fill="#5f6368" text-anchor="start">SLAM application → host driver → register / scan-stream interface → CSM IP on Agilex 5E · the bit-exact C IP model is the contract</text>
+<rect x="40" y="92" width="900" height="196" rx="10" fill="#f4f8ff" stroke="#a9c7ff" stroke-width="1"/>
+<rect x="240" y="122" width="500" height="56" rx="7" fill="#e8f0fe" stroke="#4285f4" stroke-width="1"/>
+<text x="490.0" y="145.5" font-size="14" font-weight="600" fill="#10223e" text-anchor="middle">SLAM Toolbox mapper (golden model: slam2d_cmodel/src)</text>
+<text x="490.0" y="162.5" font-size="12" font-weight="normal" fill="#26323f" text-anchor="middle">keyframes · odometry · pose graph · optimizer · loop search · global map</text>
+<rect x="190" y="204" width="600" height="68" rx="7" fill="#d2e3fc" stroke="#1a73e8" stroke-width="1"/>
+<text x="490.0" y="225.0" font-size="14" font-weight="600" fill="#10223e" text-anchor="middle">CSM host driver (modelled in C: tb/ip_drv.c)</text>
+<text x="490.0" y="242.0" font-size="12" font-weight="normal" fill="#26323f" text-anchor="middle">build_cfg → 2 register sets + kernels · resample scan to ≤ 2048 bins</text>
+<text x="490.0" y="259.0" font-size="12" font-weight="normal" fill="#26323f" text-anchor="middle">store scans in slots · write REF / CMD / START · wait irq · finish covariance (≈ 6 divisions)</text>
+<path d="M 490 178 L 490 204" fill="none" stroke="#1a73e8" stroke-width="1.5" marker-end="url(#arrB)"/>
+<rect x="40" y="314" width="900" height="150" rx="10" fill="#fff6f5" stroke="#f3b7b1" stroke-width="1"/>
+<rect x="70" y="344" width="840" height="104" rx="8" fill="#fce8e6" stroke="#ea4335" stroke-width="1"/>
+<rect x="92" y="360" width="184" height="72" rx="7" fill="#ffffff" stroke="#ea4335" stroke-width="1"/>
+<text x="184.0" y="383.0" font-size="11.5" font-weight="normal" fill="#26323f" text-anchor="middle">Avalon-MM slave</text>
+<text x="184.0" y="400.0" font-size="11.5" font-weight="normal" fill="#26323f" text-anchor="middle">32-bit data · 14-bit address</text>
+<text x="184.0" y="417.0" font-size="11.5" font-weight="normal" fill="#26323f" text-anchor="middle">read latency 3 · no waits</text>
+<rect x="296" y="360" width="184" height="72" rx="7" fill="#ffffff" stroke="#ea4335" stroke-width="1"/>
+<text x="388.0" y="383.0" font-size="11.5" font-weight="normal" fill="#26323f" text-anchor="middle">scan stream</text>
+<text x="388.0" y="400.0" font-size="11.5" font-weight="normal" fill="#26323f" text-anchor="middle">s_valid / s_ready · 16-bit range</text>
+<text x="388.0" y="417.0" font-size="11.5" font-weight="normal" fill="#26323f" text-anchor="middle">s_sop + slot + pose</text>
+<rect x="500" y="360" width="184" height="72" rx="7" fill="#ffffff" stroke="#ea4335" stroke-width="1"/>
+<text x="592.0" y="383.0" font-size="11.5" font-weight="normal" fill="#26323f" text-anchor="middle">irq</text>
+<text x="592.0" y="400.0" font-size="11.5" font-weight="normal" fill="#26323f" text-anchor="middle">STATUS.done</text>
+<text x="592.0" y="417.0" font-size="11.5" font-weight="normal" fill="#26323f" text-anchor="middle">sticky until next START</text>
+<rect x="704" y="360" width="184" height="72" rx="7" fill="#ffffff" stroke="#ea4335" stroke-width="1"/>
+<text x="796.0" y="383.0" font-size="11.5" font-weight="normal" fill="#26323f" text-anchor="middle">register map</text>
+<text x="796.0" y="400.0" font-size="11.5" font-weight="normal" fill="#26323f" text-anchor="middle">tools/csm_regmap.h (C)</text>
+<text x="796.0" y="417.0" font-size="11.5" font-weight="normal" fill="#26323f" text-anchor="middle">= rtl/csm_pkg.sv (RA_*, MO_*)</text>
+<rect x="40" y="490" width="900" height="380" rx="10" fill="#f1f3f4" stroke="#c8cdd2" stroke-width="1"/>
+<rect x="70" y="522" width="300" height="64" rx="7" fill="#e8eaed" stroke="#9aa0a6" stroke-width="1" stroke-dasharray="6 4"/>
+<text x="220.0" y="541.0" font-size="14" font-weight="600" fill="#10223e" text-anchor="middle">Host processor + interconnect</text>
+<text x="220.0" y="558.0" font-size="12" font-weight="normal" fill="#26323f" text-anchor="middle">HPS Arm cores, soft CPU or PCIe host</text>
+<text x="220.0" y="575.0" font-size="12" font-weight="normal" fill="#26323f" text-anchor="middle">(integration open)</text>
+<rect x="70" y="610" width="560" height="240" rx="10" fill="#fff3e0" stroke="#fb8c00" stroke-width="2"/>
+<text x="350" y="636" font-size="15" font-weight="600" fill="#10223e" text-anchor="middle">CSM IP · csm_top</text>
+<text x="350" y="655" font-size="12" font-weight="normal" fill="#5f6368" text-anchor="middle">(detailed micro-architecture: docs/csm-microarch.svg)</text>
+<rect x="90" y="672" width="166" height="56" rx="7" fill="#ffe0b2" stroke="#fb8c00" stroke-width="1"/>
+<text x="173.0" y="695.5" font-size="11.5" font-weight="normal" fill="#26323f" text-anchor="middle">match controller</text>
+<text x="173.0" y="712.5" font-size="11.5" font-weight="normal" fill="#26323f" text-anchor="middle">+ register bank</text>
+<rect x="268" y="672" width="166" height="56" rx="7" fill="#ffe0b2" stroke="#fb8c00" stroke-width="1"/>
+<text x="351.0" y="695.5" font-size="11.5" font-weight="normal" fill="#26323f" text-anchor="middle">grid builder</text>
+<text x="351.0" y="712.5" font-size="11.5" font-weight="normal" fill="#26323f" text-anchor="middle">point_gen · side_filter · writer</text>
+<rect x="446" y="672" width="166" height="56" rx="7" fill="#ffe0b2" stroke="#fb8c00" stroke-width="1"/>
+<text x="529.0" y="695.5" font-size="11.5" font-weight="normal" fill="#26323f" text-anchor="middle">search engine, 16 lanes</text>
+<text x="529.0" y="712.5" font-size="11.5" font-weight="normal" fill="#26323f" text-anchor="middle">offset_gen · scorer · search</text>
+<rect x="90" y="742" width="166" height="56" rx="7" fill="#ffe0b2" stroke="#fb8c00" stroke-width="1"/>
+<text x="173.0" y="765.5" font-size="11.5" font-weight="normal" fill="#26323f" text-anchor="middle">scan store</text>
+<text x="173.0" y="782.5" font-size="11.5" font-weight="normal" fill="#26323f" text-anchor="middle">31 × 2048 ranges</text>
+<rect x="268" y="742" width="166" height="56" rx="7" fill="#ffe0b2" stroke="#fb8c00" stroke-width="1"/>
+<text x="351.0" y="765.5" font-size="11.5" font-weight="normal" fill="#26323f" text-anchor="middle">csm_grid_mem</text>
+<text x="351.0" y="782.5" font-size="11.5" font-weight="normal" fill="#26323f" text-anchor="middle">8 banks · 1,128 M20K</text>
+<rect x="446" y="742" width="166" height="56" rx="7" fill="#ffe0b2" stroke="#fb8c00" stroke-width="1"/>
+<text x="529.0" y="765.5" font-size="11.5" font-weight="normal" fill="#26323f" text-anchor="middle">moments</text>
+<text x="529.0" y="782.5" font-size="11.5" font-weight="normal" fill="#26323f" text-anchor="middle">position + heading sums</text>
+<text x="350" y="836" font-size="11.5" font-weight="normal" fill="#26323f" text-anchor="middle" font-family="Consolas, monospace">Avalon-MM (registers) · s_* scan stream · irq</text>
+<rect x="660" y="610" width="260" height="240" rx="10" fill="#f3e5f5" stroke="#8e24aa" stroke-width="2"/>
+<text x="790" y="636" font-size="15" font-weight="600" fill="#10223e" text-anchor="middle">On-chip resources</text>
+<text x="790" y="664" font-size="12" font-weight="normal" fill="#26323f" text-anchor="middle">M20K 1,277 of 1,611 (79 %)</text>
+<text x="790" y="683" font-size="12" font-weight="normal" fill="#26323f" text-anchor="middle">grid 1,128 · store 62 · trig 64</text>
+<text x="790" y="702" font-size="12" font-weight="normal" fill="#26323f" text-anchor="middle">ALMs 22,767 of 222,400 (10 %)</text>
+<text x="790" y="721" font-size="12" font-weight="normal" fill="#26323f" text-anchor="middle">DSP 67 of 846</text>
+<text x="790" y="740" font-size="12" font-weight="normal" fill="#26323f" text-anchor="middle">best Fmax 295.2 MHz</text>
+<text x="790" y="759" font-size="12" font-weight="normal" fill="#26323f" text-anchor="middle">frozen closure 290 MHz</text>
+<rect x="680" y="784" width="220" height="52" rx="6" fill="#ffffff" stroke="#8e24aa" stroke-width="1"/>
+<text x="790" y="804" font-size="11" font-weight="normal" fill="#26323f" text-anchor="middle">FPGA-side DDR4 / LPDDR4: not used</text>
+<text x="790" y="821" font-size="10" font-weight="normal" fill="#5f6368" text-anchor="middle">(grid must be on chip: a random 40-cell</text>
+<text x="790" y="834" font-size="10" font-weight="normal" fill="#5f6368" text-anchor="middle">window every clock)</text>
+<path d="M 220 586 L 220 610" fill="none" stroke="#5f6368" stroke-width="1.5" marker-end="url(#arr)" marker-start="url(#arr)"/>
+<path d="M 200 272 L 200 360" fill="none" stroke="#1a73e8" stroke-width="1.5" marker-end="url(#arrB)"/>
+<text x="208" y="300" font-size="12" font-weight="600" fill="#1a73e8" text-anchor="start">registers</text>
+<path d="M 400 272 L 400 360" fill="none" stroke="#1a73e8" stroke-width="1.5" marker-end="url(#arrB)"/>
+<text x="408" y="300" font-size="12" font-weight="600" fill="#1a73e8" text-anchor="start">scans</text>
+<path d="M 200 432 L 200 522" fill="none" stroke="#1a73e8" stroke-width="1.5" marker-end="url(#arrB)"/>
+<path d="M 400 432 L 400 500 L 330 500 L 330 522" fill="none" stroke="#1a73e8" stroke-width="1.5" marker-end="url(#arrB)"/>
+<path d="M 300 586 L 300 610" fill="none" stroke="#1a73e8" stroke-width="1.5" marker-end="url(#arrB)"/>
+<path d="M 612 610 L 612 500 L 720 500 L 720 432" fill="none" stroke="#188038" stroke-width="1.5" marker-end="url(#arrG)"/>
+<text x="728" y="520" font-size="12" font-weight="600" fill="#188038" text-anchor="start">irq · result reads</text>
+<path d="M 720 360 L 720 286" fill="none" stroke="#188038" stroke-width="1.5" marker-end="url(#arrG)"/>
+<text x="728" y="300" font-size="12" font-weight="600" fill="#188038" text-anchor="start">pose · score · moments</text>
+<rect x="970" y="92" width="220" height="196" rx="8" fill="#fffde7" stroke="#f9cc4a" stroke-width="1"/>
+<text x="1080" y="116" font-size="15" font-weight="600" fill="#10223e" text-anchor="middle">Stable contracts</text>
+<text x="986" y="140" font-size="11.5" font-weight="normal" fill="#26323f" text-anchor="start">• C IP model (slam2d_cmodel/ip):</text>
+<text x="998" y="158" font-size="11.5" font-weight="normal" fill="#26323f" text-anchor="start">the RTL equals it bit for bit</text>
+<text x="986" y="176" font-size="11.5" font-weight="normal" fill="#26323f" text-anchor="start">• register map csm_regmap.h</text>
+<text x="986" y="194" font-size="11.5" font-weight="normal" fill="#26323f" text-anchor="start">• scan stream: n_beams beats,</text>
+<text x="998" y="212" font-size="11.5" font-weight="normal" fill="#26323f" text-anchor="start">slot + pose on s_sop</text>
+<text x="986" y="230" font-size="11.5" font-weight="normal" fill="#26323f" text-anchor="start">• vector format (csm_vecgen.c)</text>
+<text x="986" y="248" font-size="11.5" font-weight="normal" fill="#26323f" text-anchor="start">• latencies in csm_pkg.sv</text>
+<rect x="970" y="314" width="220" height="262" rx="8" fill="#e8f0fe" stroke="#4285f4" stroke-width="1"/>
+<text x="1080" y="338" font-size="15" font-weight="600" fill="#10223e" text-anchor="middle">How it is proven</text>
+<text x="986" y="362" font-size="11.5" font-weight="normal" fill="#26323f" text-anchor="start">SLAM Toolbox golden model</text>
+<text x="998" y="380" font-size="11.5" font-weight="normal" fill="#26323f" text-anchor="start">↓ (accuracy over drives)</text>
+<text x="986" y="398" font-size="11.5" font-weight="normal" fill="#26323f" text-anchor="start">C IP model, integer only</text>
+<text x="998" y="416" font-size="11.5" font-weight="normal" fill="#26323f" text-anchor="start">↓ csm_vecgen runs it</text>
+<text x="986" y="434" font-size="11.5" font-weight="normal" fill="#26323f" text-anchor="start">test vectors (.vec):</text>
+<text x="998" y="452" font-size="11.5" font-weight="normal" fill="#26323f" text-anchor="start">host program + events</text>
+<text x="998" y="470" font-size="11.5" font-weight="normal" fill="#26323f" text-anchor="start">↓ tb_csm.cpp (Verilator)</text>
+<text x="986" y="488" font-size="11.5" font-weight="normal" fill="#26323f" text-anchor="start">RTL csm_top, DPI events</text>
+<text x="998" y="506" font-size="11.5" font-weight="normal" fill="#26323f" text-anchor="start">compared event by event</text>
+<text x="998" y="524" font-size="11.5" font-weight="normal" fill="#26323f" text-anchor="start">↓ Quartus Prime Pro 26.1.1</text>
+<text x="998" y="542" font-size="11.5" font-weight="normal" fill="#26323f" text-anchor="start">fit + timing at 300 MHz</text>
+<rect x="970" y="600" width="220" height="230" rx="8" fill="#e6f4ea" stroke="#34a853" stroke-width="1"/>
+<text x="1080" y="624" font-size="15" font-weight="600" fill="#10223e" text-anchor="middle">Status</text>
+<text x="986" y="648" font-size="11.5" font-weight="normal" fill="#26323f" text-anchor="start">about 590 tests bit-exact:</text>
+<text x="998" y="666" font-size="11.5" font-weight="normal" fill="#26323f" text-anchor="start">drive, 10 profiles, random,</text>
+<text x="998" y="684" font-size="11.5" font-weight="normal" fill="#26323f" text-anchor="start">validator, races, LANES 7/1,</text>
+<text x="998" y="702" font-size="11.5" font-weight="normal" fill="#26323f" text-anchor="start">TAG_W 2, random reset</text>
+<text x="986" y="720" font-size="11.5" font-weight="normal" fill="#26323f" text-anchor="start">fits: 22,767 ALMs,</text>
+<text x="998" y="738" font-size="11.5" font-weight="normal" fill="#26323f" text-anchor="start">1,277 RAM blocks</text>
+<text x="986" y="756" font-size="11.5" font-weight="normal" fill="#26323f" text-anchor="start">best 295.2 MHz; 300 MHz</text>
+<text x="998" y="774" font-size="11.5" font-weight="normal" fill="#26323f" text-anchor="start">not closed yet</text>
+<text x="986" y="792" font-size="11.5" font-weight="normal" fill="#26323f" text-anchor="start">not yet run on a board</text>
+<text x="56" y="113" font-size="13" font-weight="bold" fill="#5f6368" stroke="#f4f8ff" stroke-width="5" paint-order="stroke" stroke-linejoin="round">HOST SOFTWARE · ROS 2 / SLAM Toolbox (owns everything irregular)</text>
+<text x="56" y="335" font-size="13" font-weight="bold" fill="#5f6368" stroke="#fff6f5" stroke-width="5" paint-order="stroke" stroke-linejoin="round">IP BOUNDARY · csm_top ports (physical HSB / Avalon integration still open in the envelope)</text>
+<text x="56" y="511" font-size="13" font-weight="bold" fill="#5f6368" stroke="#f1f3f4" stroke-width="5" paint-order="stroke" stroke-linejoin="round">FPGA · Altera Agilex 5E 065B · A5ED065BB32AE6S (premium dev kit), speed grade 6 · 300 MHz target</text>
+<text x="40" y="900" font-size="12" font-weight="normal" fill="#5f6368" text-anchor="start">CSM IP platform status · 2026-12-10 — blue = configuration / submit path, green = completion path. Dashed = not built yet.</text>
+<text x="40" y="920" font-size="12" font-weight="normal" fill="#5f6368" text-anchor="start">One match of the normal profile (1,440 beams, 26 × 26 × 21 coarse + 3 × 3 × 11 fine): 1,912,191 clocks = 6.4 ms at 300 MHz (build 10.8 %, search 89.2 %).</text>
+</svg>

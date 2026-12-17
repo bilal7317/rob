@@ -1,0 +1,10 @@
+I want you to generate a corelative scan matching.md file which explains things about it.
+I want you to add details like you would help an undergraduate student understand it. I only know basic about LiDAR and SLAM. I am only aware of basic definitions. I want to understand it from basic i.e. how is a point mathematically represented in 2D case and how is a frame saved and what is generally the resolution of single frame and size of single frame. how is map generated from these frames. what is key frame and how is it selected in CSM. Do we just compare it with the last frame or brute force all the frames collected. Do we compare all the frames that are caught by LiDAR or do we perform selective frame scan? I can understand if a robot move 360 degree then in 2D slam i will have a circular wall of frame but how is translation motion data associated with each frame. How is the window size selected and is it only used for scam matching or is it also used for sizing the input frame. 
+
+There must be a lot of other tihngs that i am missing please add these things too for my better understanding. 
+
+I want the mathematical representation of each block and I want you to simplify it for me. It is mendatory to add visual representation of each concept and use an example in mathematical form to explain that concept. You can use html format for visual and mathematical form. we can have .md file for details and explanation and make html file for representation and diagrams and you just need to refer to those diagrams from .md file.
+
+//////////////
+
+I want you to give me a flow diagram in which each block represents a mathematical formula that we studied here to understand the CSM and then mention the Kernals are of CSM IP so i can actually understand what kind of steps the different data go through before going to CSM IP and then the output of it.
